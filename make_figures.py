@@ -15,10 +15,10 @@ lv = np.arange(1, 151)
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.plot(lv, [level_cost(l) for l in lv], color="#b8860b")
 for l in (50, 100, 150):
-    ax.annotate(f"level {l}: {level_cost(l):,} runes", (l, level_cost(l)), xytext=(-150, 5),
-                textcoords="offset points", fontsize=8)
+    ax.annotate(f"level {l}: {level_cost(l):,} runes", (l, level_cost(l)), xytext=(-8, 4),
+                textcoords="offset points", ha="right", fontsize=8)
 ax.set(xlabel="Current level", ylabel="Runes for the next level",
-       title="Real data: the level-up price curve (game formula)")
+       title="Real data: the level-up price curve (game formula)", ylim=(-7000, 175000))
 fig.tight_layout(); fig.savefig("fig1_cost_curve.png"); plt.close(fig)
 
 # 2-3. Thresholds by skill
@@ -29,7 +29,8 @@ for (n, rows), c in zip(res.items(), COLS):
     t = baumol_threshold(SKILLS[n])
     ax.axvline(t, color=c, ls=":", lw=1)
 ax.set(xlabel="Runes carried before going back to a grace (in levels' worth)",
-       ylabel="Levels gained per hour", title="Spend early. Only confident players should carry a bank")
+       ylabel="Levels gained per hour", title="Spend early. Only confident players should carry a bank",
+       ylim=(-0.2, 6.6))  # headroom so the legend clears the curves
 ax.legend(frameon=False, fontsize=8)
 fig.tight_layout(); fig.savefig("fig2_levels_per_hour.png"); plt.close(fig)
 

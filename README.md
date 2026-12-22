@@ -1,5 +1,7 @@
 # Runes are cash in your pocket
 
+*Independent personal project by Bassam Sinan. Not made for, commissioned by or affiliated with any company, including FromSoftware and Bandai Namco.*
+
 How forgiving should a death penalty be? A small model of Elden Ring's rune-loss mechanic, framed like the Baumol cash-management problem (trips to the bank cost time; cash you carry can be lost).
 
 - **Real data:** the level-up cost formula (datamined, Fextralife wiki).
